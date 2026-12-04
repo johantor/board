@@ -291,6 +291,20 @@ test('a permission prompt keeps its full input, so the board can show what Allow
   assert.equal(Object.values(d.open)[0].input, undefined);
 });
 
+test('AskUserQuestion and ExitPlanMode are answered in the terminal only', async () => {
+  for (const tool_name of ['AskUserQuestion', 'ExitPlanMode']) {
+    const p = { session_id: 's', hook_event_name: 'PermissionRequest', tool_name, tool_input: { questions: [] } };
+    const rec = distill(p, 1);
+    assert.equal(rec.input, undefined, 'no input: the card shows no Allow or Deny');
+    assert.equal(rec.terminal, true);
+    const c = run([{ e: 'PermissionRequest', tool: rec.tool, call: rec.call, terminal: true }]);
+    assert.deepEqual(Object.values(c.open)[0], { text: `Waiting for an answer in the terminal: ${tool_name}`, ts: 1000 });
+    assert.equal(c.state, 'needs');
+    // An allow carries no answers or mode, so the hook returns at once with no decision.
+    assert.equal(await wait(p, { pollMs: 20, maxMs: 5000 }), '');
+  }
+});
+
 test('the decide hook stops when the terminal answers, the turn moves on, or a subagent stops', () => {
   assert.ok(answered({ sid: 's', e: 'PostToolUse', call: 'c' }, 's', 'c'));
   assert.ok(answered({ sid: 's', e: 'PostToolUseFailure', call: 'c' }, 's', 'c'));

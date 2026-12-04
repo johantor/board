@@ -71,7 +71,9 @@ Paths in *Map* and *Gotchas* are relative to `plugin/`, the directory users inst
   `permission_prompt` notification (PermissionRequest reports it). Strings are clipped so a line stays under 4 KiB: appends from
   several sessions then do not interleave; a PermissionRequest's `input` (the command, else the
   input as JSON) is cut verbatim, never whitespace-folded, at 700 characters (4 KiB at four bytes each, with the rest) and lands in the card's `open` entry with its `call`, which
-  marks the prompts the page shows Allow and Deny for. `gitInfo()` reads `.git/HEAD` as a file, no fork,
+  marks the prompts the page shows Allow and Deny for. A `TERMINAL_ONLY` tool (`AskUserQuestion`,
+  `ExitPlanMode`) gets `terminal` instead of `input`: an allow carries no answer, so `decide.mjs`
+  returns no decision for it. `gitInfo()` reads `.git/HEAD` as a file, no fork,
   and only a plain file of this user's (`readSmall`): a planted FIFO would block the read.
 - `server/reduce.mjs` — `apply(board, record)` is the fold. Record kinds: hook events, `History`
   (backfill; fills gaps, never overrides a hook), `BoardArchive` and `BoardRename` (written by

@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createTail, isBoard, parseArgs } from './board.mjs';
-import { callKey } from './capture.mjs';
+import { TERMINAL_ONLY, callKey } from './capture.mjs';
 import { boardDir, decisionName, decisionsDir, eventsFile, isMain } from './paths.mjs';
 
 const POLL_MS = 300;
@@ -54,6 +54,7 @@ async function boardRunning() {
 
 export async function wait(p, { pollMs = POLL_MS, maxMs = MAX_WAIT_MS } = {}) {
   if (!p || p.hook_event_name !== 'PermissionRequest' || typeof p.session_id !== 'string') return '';
+  if (TERMINAL_ONLY.has(p.tool_name)) return '';
   const name = decisionName(p.session_id, typeof p.agent_id === 'string' ? p.agent_id : '', callKey(p.tool_name, p.tool_input));
   if (!name) return '';
   const call = name.slice(name.lastIndexOf('.') + 1);
