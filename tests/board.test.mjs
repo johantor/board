@@ -298,7 +298,7 @@ test('AskUserQuestion and ExitPlanMode are answered in the terminal only', async
     assert.equal(rec.input, undefined, 'no input: the card shows no Allow or Deny');
     assert.equal(rec.terminal, true);
     const c = run([{ e: 'PermissionRequest', tool: rec.tool, call: rec.call, terminal: true }]);
-    assert.deepEqual(Object.values(c.open)[0], { text: `Waiting for an answer in the terminal: ${tool_name}`, ts: 1000 });
+    assert.deepEqual(Object.values(c.open)[0], { text: `Answer ${tool_name} in the terminal`, ts: 1000 });
     assert.equal(c.state, 'needs');
     // An allow carries no answers or mode, so the hook returns at once with no decision.
     assert.equal(await wait(p, { pollMs: 20, maxMs: 5000 }), '');

@@ -193,7 +193,7 @@ function applyWorker(c, rec) {
       answerCall(c, rec.aid, rec.call);
       break;
     case 'PermissionRequest':
-      if (rec.terminal) ask(c, rec.aid, rec.call, `${w.type} waits for an answer in the terminal: ${rec.tool}`, rec.ts);
+      if (rec.terminal) ask(c, rec.aid, rec.call, `${w.type}: answer ${rec.tool} in the terminal`, rec.ts);
       else ask(c, rec.aid, rec.call, `${w.type} asks: allow ${rec.tool}?`, rec.ts, rec.call && (rec.input || rec.tool || ''));
       break;
     case 'Notification':
@@ -246,7 +246,7 @@ function applySelf(c, rec) {
       answerCall(c, SELF, rec.call);
       break;
     case 'PermissionRequest':
-      if (rec.terminal) ask(c, SELF, rec.call, `Waiting for an answer in the terminal: ${rec.tool}`, rec.ts);
+      if (rec.terminal) ask(c, SELF, rec.call, `Answer ${rec.tool} in the terminal`, rec.ts);
       else ask(c, SELF, rec.call, `Allow: ${rec.tool}?`, rec.ts, rec.call && (rec.input || rec.tool || ''));
       break;
     case 'Notification':
