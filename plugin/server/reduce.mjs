@@ -193,7 +193,8 @@ function applyWorker(c, rec) {
       answerCall(c, rec.aid, rec.call);
       break;
     case 'PermissionRequest':
-      ask(c, rec.aid, rec.call, `${w.type} asks: allow ${rec.tool}?`, rec.ts, rec.call && (rec.input || rec.tool || ''));
+      if (rec.terminal) ask(c, rec.aid, rec.call, `${w.type}: answer ${rec.tool} in the terminal`, rec.ts);
+      else ask(c, rec.aid, rec.call, `${w.type} asks: allow ${rec.tool}?`, rec.ts, rec.call && (rec.input || rec.tool || ''));
       break;
     case 'Notification':
       if (rec.ntype !== 'idle_prompt') ask(c, rec.aid, '', `${w.type}: ${rec.msg || 'needs input'}`, rec.ts);
@@ -245,7 +246,8 @@ function applySelf(c, rec) {
       answerCall(c, SELF, rec.call);
       break;
     case 'PermissionRequest':
-      ask(c, SELF, rec.call, `Allow: ${rec.tool}?`, rec.ts, rec.call && (rec.input || rec.tool || ''));
+      if (rec.terminal) ask(c, SELF, rec.call, `Answer ${rec.tool} in the terminal`, rec.ts);
+      else ask(c, SELF, rec.call, `Allow: ${rec.tool}?`, rec.ts, rec.call && (rec.input || rec.tool || ''));
       break;
     case 'Notification':
       // Claude waits at the prompt: the turn ended, even with no Stop (Esc, a denied prompt).

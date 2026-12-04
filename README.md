@@ -74,7 +74,7 @@ saved in the browser.
 | Repo, branch, activity | Where the session runs, the latest activity, and how long ago it happened. |
 | **Copy resume** (or a click on the card) | Copies `cd '<dir>'; claude --resume <id>`. The quotes are single, so a folder name cannot run code when you paste it. A folder name with a character outside letters, digits and plain ASCII punctuation (a quote of any kind, a tab) gets no `cd`, and the board says so. |
 | **More** (the chevron) | The last reply, the last tool calls, the subagents, and the session's mode and end reason. |
-| **Allow**, **Deny** (on a permission prompt in Needs me) | Answers the prompt, as the terminal does. The card shows the full command or input, up to 700 characters, so you approve what you can see; a longer one ends in `…`, and the terminal shows the rest. The terminal prompt stays open, and the first answer wins. |
+| **Allow**, **Deny** (on a permission prompt in Needs me) | Answers the prompt, as the terminal does. The card shows the full command or input, up to 700 characters, so you approve what you can see; a longer one ends in `…`, and the terminal shows the rest. The terminal prompt stays open, and the first answer wins. `AskUserQuestion` and `ExitPlanMode` have no buttons: a choice is answered in the terminal. |
 | **Rename** (the pencil, or a click on the title) | Names the session, as `/rename` does. Enter saves and Esc cancels. The card shows the name at once; Claude Code takes it at the session's next prompt, or when you resume a closed session. |
 | **Hide** (the crossed eye) | Takes the card off the board; the **Hidden** filter shows it again. Hide only adds a line to the board's log: the session and its transcript stay as they are. |
 

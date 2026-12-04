@@ -137,6 +137,10 @@ export function callKey(name, input) {
   return crypto.createHash('sha256').update(`${name}\n${JSON.stringify(input ?? null)}`).digest('hex').slice(0, 16);
 }
 
+// Tools whose prompt is a choice, not a yes or no: an allow from a hook carries no
+// answers to AskUserQuestion and no mode for ExitPlanMode, so only the terminal answers.
+export const TERMINAL_ONLY = new Set(['AskUserQuestion', 'ExitPlanMode']);
+
 const cut = (text, max) => (text.length > max ? `${text.slice(0, max - 1)}…` : text);
 
 // A command as written; any other input as JSON.
@@ -185,7 +189,9 @@ export function distill(p, now = Date.now()) {
       rec.call = callKey(p.tool_name, p.tool_input);
       // What a board Allow approves: more than the one-line summary.
       // Verbatim, unlike clip(): folded whitespace would show a different command from the one Allow runs.
-      if (e === 'PermissionRequest') rec.input = cut(inputText(p.tool_input), CLIP.input);
+      if (e !== 'PermissionRequest') break;
+      if (TERMINAL_ONLY.has(p.tool_name)) rec.terminal = true;
+      else rec.input = cut(inputText(p.tool_input), CLIP.input);
       break;
     case 'Notification':
       if (!NOTIFICATIONS.has(p.notification_type)) return null;
