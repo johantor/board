@@ -439,7 +439,6 @@ function connect() {
   es.addEventListener('state', (ev) => {
     const data = JSON.parse(ev.data);
     skew = data.now - Date.now();
-    $('version').textContent = data.version ? `board v${data.version}` : '';
     cards.clear();
     for (const c of data.cards) {
       seen.add(c.id);
@@ -447,6 +446,8 @@ function connect() {
     }
     renderRepoOptions();
     render();
+    // Last: a page from before the footer existed has no #version, and the cards come first.
+    $('version').textContent = data.version ? `board v${data.version}` : '';
   });
 }
 
