@@ -253,6 +253,18 @@ button, input, select { font: inherit; color: inherit; }
 
 /* Board and columns */
 
+.foot {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 20px 20px;
+  color: var(--muted);
+}
+
+.foot a { display: inline-flex; color: inherit; }
+.foot a:hover, .foot a:focus-visible { color: var(--text); }
+
 .board {
   display: grid;
   grid-template-columns: repeat(5, minmax(260px, 1fr));

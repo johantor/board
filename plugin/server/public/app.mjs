@@ -446,6 +446,8 @@ function connect() {
     }
     renderRepoOptions();
     render();
+    // Last: a page from before the footer existed has no #version, and the cards come first.
+    $('version').textContent = data.version ? `board v${data.version}` : '';
   });
 }
 

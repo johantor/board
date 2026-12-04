@@ -19,6 +19,14 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.join(HERE, 'public');
 const DAY_MS = 24 * 60 * 60 * 1000;
 const TAIL_CHUNK = 4 * 1024 * 1024;
+// The running server's version: after an update, an old detached server keeps serving.
+const VERSION = (() => {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(HERE, '..', '.claude-plugin', 'plugin.json'), 'utf8')).version || '';
+  } catch {
+    return '';
+  }
+})();
 
 export function parseArgs(argv) {
   const opts = { port: Number(process.env.CLAUDE_BOARD_PORT) || 7428, days: 30, detach: false, open: false };
@@ -207,7 +215,7 @@ function startServer(opts) {
 
   function stateNow() {
     const since = windowStart();
-    return { now: Date.now(), days: opts.days, cards: snapshot(board).filter((c) => c.lastTs >= since) };
+    return { now: Date.now(), days: opts.days, version: VERSION, cards: snapshot(board).filter((c) => c.lastTs >= since) };
   }
 
   function broadcast(event, payload) {

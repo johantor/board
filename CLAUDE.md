@@ -116,6 +116,8 @@ Paths in *Map* and *Gotchas* are relative to `plugin/`, the directory users inst
   regular paths (MIT, `THIRD-PARTY-NOTICES.md`), so a new icon is copied from `@phosphor-icons/core`.
   `manifest.webmanifest` and `icon.svg` (Phosphor `kanban`) make the page installable as an app;
   `start_url` is `/`, since the page keeps the token in localStorage.
+  The footer shows `version` from the `state` event: the running server's, read from
+  `plugin.json` at start, so an old detached server shows its own.
   `api.mjs` holds the page's server calls (the token, the stream, one `post()` per action), so a
   new action is one line there.
   The palette and fonts follow the crew site, `docs/style.css` in `johantor/crew`. `app.mjs` rebuilds a card only when its content changes and puts focus back on
