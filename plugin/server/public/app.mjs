@@ -439,6 +439,7 @@ function connect() {
   es.addEventListener('state', (ev) => {
     const data = JSON.parse(ev.data);
     skew = data.now - Date.now();
+    $('version').textContent = data.version ? `board v${data.version}` : '';
     cards.clear();
     for (const c of data.cards) {
       seen.add(c.id);

@@ -459,6 +459,7 @@ test('the server serves state, refuses foreign hosts, and archives', async (t) =
   const fetch2 = (url, init = {}) => realFetch(url, { ...init, headers: { 'X-Board-Token': token, ...init.headers } });
 
   const state = await (await fetch2(`${base}/api/state`)).json();
+  assert.equal(state.version, JSON.parse(fs.readFileSync(new URL('../plugin/.claude-plugin/plugin.json', import.meta.url), 'utf8')).version, 'the footer shows the running version');
   const byId = Object.fromEntries(state.cards.map((c) => [c.id, c]));
   assert.equal(byId.live.state, 'working');
   assert.equal(byId.hist.state, 'closed');
@@ -530,7 +531,7 @@ test('the server serves state, refuses foreign hosts, and archives', async (t) =
       })
       .on('error', reject);
   });
-  assert.match(first, /^event: state\ndata: \{"now":\d+,"days":30,"cards":\[/);
+  assert.match(first, /^event: state\ndata: \{"now":\d+,"days":30,"version":"[0-9.]+","cards":\[/);
 
   // A new hook line shows up without a restart.
   const log = path.join(boardDir, 'events.jsonl');
